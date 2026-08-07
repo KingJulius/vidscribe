@@ -1,0 +1,26 @@
+[project]
+name = "vidscribe"
+version = "0.1.0"
+description = "Fetch and display transcripts of YouTube videos and local video files from the terminal"
+requires-python = ">=3.9"
+dependencies = [
+    "youtube-transcript-api>=1.0.0",
+    "requests>=2.31",
+    "rich>=13.0",
+    "openai-whisper>=20250625",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+vidscribe = "vidscribe.cli:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
